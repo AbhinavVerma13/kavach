@@ -4,949 +4,520 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Team Kavach — Serving Lucknow's Responsibility</title>
-<meta name="description" content="Team Kavach is Lucknow's leading youth NGO — delivering winter jackets, food drives, and educational support to underserved communities.">
-
+<meta name="description" content="Team Kavach is Lucknow's youth-driven NGO delivering jackets, food, education, and community support to underserved families.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com" defer></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#070710;--bg2:#0c0c1a;--g:#10b981;--gl:#34d399;--gd:#059669;--tp:#ffffff;--ts:rgba(255,255,255,.82);--tm:rgba(255,255,255,.48)}
+:root{
+  --bg:#f7f6f0;
+  --bg2:#fff;
+  --card:#fff;
+  --text:#0d0901;
+  --text2:#4f4d4b;
+  --text3:#8a8784;
+  --green:#059669;
+  --green-light:#d1fae5;
+  --green-mid:#10b981;
+  --border:#e5e2db;
+  --shadow:0 2px 16px rgba(0,0,0,.06);
+}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tp);overflow-x:hidden}
-h1,h2,h3,h4,h5,h6{font-family:'Poppins',sans-serif}
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:#0a0a12}
-::-webkit-scrollbar-thumb{background:#2d3748;border-radius:99px}
-::-webkit-scrollbar-thumb:hover{background:var(--g)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
 
-/* EXTRA ANIMATIONS */
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes glowBorder{0%,100%{box-shadow:0 0 10px rgba(16,185,129,.2),inset 0 0 10px rgba(16,185,129,.03)}50%{box-shadow:0 0 30px rgba(16,185,129,.5),0 0 60px rgba(16,185,129,.2),inset 0 0 20px rgba(16,185,129,.06)}}
-@keyframes typewriter{from{width:0}to{width:100%}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes slideInLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
-@keyframes slideInRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
-@keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
-@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes pulseRing{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{transform:scale(1);box-shadow:0 0 0 14px rgba(16,185,129,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-.float-anim{animation:floatY 3.5s ease-in-out infinite}
-.glow-border{animation:glowBorder 2.5s ease-in-out infinite}
-.pulse-ring{animation:pulseRing 2s infinite}
-.slide-left{animation:slideInLeft .8s cubic-bezier(.16,1,.3,1) forwards}
-.slide-right{animation:slideInRight .8s cubic-bezier(.16,1,.3,1) forwards}
-.fade-up{animation:fadeInUp .9s cubic-bezier(.16,1,.3,1) forwards}
-
-/* NAV */
-#anav{position:fixed;top:0;left:0;right:0;z-index:200;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;transition:background .4s,border-color .4s;background:transparent;border-bottom:1px solid transparent}
-#anav.s{background:rgba(5,5,7,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom-color:rgba(255,255,255,.06)}
-.nlinks{display:flex;gap:26px;list-style:none}
-.nlinks a{font-size:12px;font-weight:500;color:rgba(255,255,255,.65);text-decoration:none;transition:color .2s}
-.nlinks a:hover{color:#fff}
-.ncta{font-size:11px;font-weight:700;padding:8px 18px;border-radius:99px;background:linear-gradient(135deg,#10b981,#34d399);color:#fff;text-decoration:none;transition:opacity .2s,transform .2s;white-space:nowrap}
-.ncta:hover{opacity:.88;transform:scale(1.03)}
-@media(max-width:768px){.nlinks{display:none}}
-
-/* PRELOADER */
-#pl{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .6s,transform .6s}
-@keyframes lp{0%,100%{filter:drop-shadow(0 0 14px rgba(16,185,129,.5));transform:scale(1)}50%{filter:drop-shadow(0 0 40px rgba(16,185,129,.9));transform:scale(1.07)}}
-.plimg{animation:lp 2s infinite ease-in-out}
-
-/* SCROLL PROGRESS */
-#spb{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#10b981,#34d399,#6ee7b7);z-index:300;transition:width .05s;width:0}
-
-/* STORY SECTION */
-#story{position:relative;height:500vh}
-#sticky{
-  position:sticky;top:0;height:100vh;width:100%;overflow:hidden;
-  background:url('/static/hero_bg.png') center/cover no-repeat;
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(247,246,240,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 5%;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
 }
-#sc{position:absolute;inset:0;width:100%;height:100%}
-
-/* BEATS */
-.beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s ease;padding:70px 16px 0}
-.beat.vis{opacity:1}
-/* Glass text box for ALL beats */
-.beat-box{
-  background:rgba(5,5,15,.72);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(16,185,129,.25);
-  border-radius:24px;
-  padding:32px 36px;
-  max-width:580px;
-  width:100%;
-  box-shadow:0 0 40px rgba(16,185,129,.1),0 8px 32px rgba(0,0,0,.6);
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.nav-logo span{font-family:'Poppins',sans-serif;font-weight:800;font-size:15px;color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text2);transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{
+  background:var(--green);color:#fff;
+  padding:8px 20px;border-radius:99px;
+  font-size:13px;font-weight:700;
+  transition:background .2s,transform .15s;
 }
-.blabel{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#34d399;margin-bottom:12px}
-.bh{font-size:clamp(1.9rem,4.5vw,3.4rem);font-weight:900;line-height:1.06;letter-spacing:-.03em;color:#fff;margin-bottom:14px}
-.bh .gr{background:linear-gradient(135deg,#fff 0%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.bb{font-size:clamp(13px,1.4vw,15.5px);color:rgba(255,255,255,.85);line-height:1.72;margin-bottom:10px}
-.bpts{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px;text-align:left}
-.bpts li{font-size:13px;color:rgba(255,255,255,.8);display:flex;align-items:flex-start;gap:9px;line-height:1.4}
-.bpts li::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:#10b981;flex-shrink:0;margin-top:5px}
-.blabel{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:14px}
-.bh{font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:900;line-height:1.04;letter-spacing:-.035em;color:var(--tp);margin-bottom:18px;max-width:620px}
-.bh .gr{background:linear-gradient(135deg,#fff 0%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.bb{font-size:clamp(13px,1.5vw,16px);color:var(--ts);line-height:1.75;max-width:480px;margin-bottom:12px}
-.bpts{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:10px}
-.bpts li{font-size:13px;color:var(--ts);display:flex;align-items:center;gap:9px}
-.bpts li::before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--g);flex-shrink:0}
-.bpts.r li{flex-direction:row-reverse}
-.bpts.r li::before{display:none}
-.bpts.r li::after{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--g);flex-shrink:0}
-.cg{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.cg.c{justify-content:center}
-.btn1{padding:14px 28px;background:linear-gradient(135deg,#10b981,#34d399);color:#fff;font-weight:700;font-size:14px;border-radius:99px;text-decoration:none;pointer-events:all;cursor:pointer;border:none;transition:all .2s;position:relative;overflow:hidden}
-.btn2{padding:14px 28px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.8);font-weight:600;font-size:14px;border-radius:99px;border:1px solid rgba(255,255,255,.12);text-decoration:none;pointer-events:all;cursor:pointer;transition:all .2s}
-.btn2:hover{background:rgba(255,255,255,.1)}
+.nav-cta:hover{background:#047857;transform:scale(1.04)}
 
-/* GLASS */
-.glass{background:rgba(255,255,255,.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.07)}
+/* ─── HERO ─── */
+.hero{
+  margin-top:64px;
+  position:relative;
+  height:92vh;min-height:520px;max-height:800px;
+  overflow:hidden;
+}
+.hero img{
+  width:100%;height:100%;object-fit:cover;object-position:center 30%;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,rgba(0,0,0,.55) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:60px;text-align:center;
+}
+.hero-tag{
+  background:var(--green);color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 14px;border-radius:99px;margin-bottom:16px;
+}
+.hero h1{
+  font-size:clamp(2rem,6vw,3.8rem);font-weight:900;color:#fff;
+  line-height:1.15;max-width:750px;
+  text-shadow:0 2px 20px rgba(0,0,0,.3);
+}
+.hero p{
+  color:rgba(255,255,255,.85);font-size:clamp(14px,2vw,17px);
+  margin-top:14px;max-width:500px;line-height:1.6;
+}
+.hero-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center}
+.btn-white{
+  background:#fff;color:var(--text);
+  padding:12px 28px;border-radius:99px;font-weight:700;font-size:14px;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.btn-green{
+  background:var(--green);color:#fff;
+  padding:12px 28px;border-radius:99px;font-weight:700;font-size:14px;
+  transition:transform .15s,background .2s;
+}
+.btn-green:hover{transform:translateY(-2px);background:#047857}
 
-/* SECTION */
-.slabel{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:8px}
-.sh{font-family:'Poppins',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--tp)}
-.sb{font-size:15px;color:var(--ts);line-height:1.7}
-.stat-n{font-family:'Poppins',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;background:linear-gradient(135deg,#10b981,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+/* ─── SECTION COMMON ─── */
+section{padding:80px 5%}
+.section-label{
+  display:inline-block;
+  background:var(--green-light);color:var(--green);
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 14px;border-radius:99px;margin-bottom:16px;
+}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--text);line-height:1.2}
+.section-sub{color:var(--text2);font-size:15px;margin-top:12px;max-width:540px;line-height:1.7}
 
-/* CARD HOVER */
-.ch{transition:transform .3s ease,box-shadow .3s,border-color .3s}
-.ch:hover{transform:translateY(-5px);box-shadow:0 0 48px rgba(16,185,129,.12);border-color:rgba(16,185,129,.25)!important}
+/* ─── STATS ─── */
+.stats{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:0;
+}
+.stat-item{
+  padding:40px 24px;text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:'Poppins',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);
+  font-weight:900;color:var(--green);line-height:1;
+}
+.stat-label{font-size:13px;color:var(--text2);margin-top:8px;font-weight:500;letter-spacing:.04em}
 
-/* REVEAL */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
-.rv.vis{opacity:1;transform:translateY(0)}
+/* ─── WHAT WE DO ─── */
+.programs{background:var(--bg)}
+.programs-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;margin-top:48px;
+}
+.prog-card{
+  background:#fff;border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform .2s,box-shadow .2s;
+}
+.prog-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.prog-img{height:200px;overflow:hidden}
+.prog-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.prog-card:hover .prog-img img{transform:scale(1.04)}
+.prog-body{padding:20px}
+.prog-tag{
+  display:inline-block;background:var(--green-light);color:var(--green);
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;border-radius:99px;margin-bottom:10px;
+}
+.prog-body h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
+.prog-body p{font-size:13px;color:var(--text2);line-height:1.6}
 
-/* EFFECTS */
-.btn-r{position:relative;overflow:hidden}
-.rip{position:absolute;border-radius:50%;transform:scale(0);animation:ra .6s linear;background:rgba(255,255,255,.28);pointer-events:none}
-@keyframes ra{to{transform:scale(4);opacity:0}}
-.spark{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;animation:sf .7s ease-out forwards}
-@keyframes sf{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
-.trail{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;mix-blend-mode:screen;animation:tf .5s ease-out forwards}
-@keyframes tf{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(.2)}}
-@keyframes np{0%,100%{box-shadow:0 0 10px rgba(16,185,129,.4),0 0 30px rgba(16,185,129,.15)}50%{box-shadow:0 0 26px rgba(16,185,129,.85),0 0 60px rgba(16,185,129,.3)}}
-.np{animation:np 2.5s infinite ease-in-out}
-@keyframes lpp{0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(16,185,129,.4))}50%{transform:scale(1.05);filter:drop-shadow(0 0 36px rgba(16,185,129,.85))}}
-.lpp{animation:lpp 2s infinite ease-in-out}
-.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+/* ─── GALLERY ─── */
+.gallery{background:#fff}
+.gallery-grid{
+  columns:3;gap:16px;margin-top:48px;
+}
+.gallery-grid img{
+  width:100%;margin-bottom:16px;border-radius:12px;
+  break-inside:avoid;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  border:1px solid var(--border);
+}
+.gallery-grid img:hover{transform:scale(1.02);box-shadow:0 8px 32px rgba(0,0,0,.12)}
 
-/* ===== MOBILE RESPONSIVE ===== */
+/* Lightbox */
+#lightbox{
+  display:none;position:fixed;inset:0;z-index:9998;
+  background:rgba(0,0,0,.9);
+  align-items:center;justify-content:center;
+}
+#lightbox.open{display:flex}
+#lightbox img{max-width:90vw;max-height:90vh;border-radius:12px;object-fit:contain}
+#lb-close{
+  position:absolute;top:20px;right:24px;
+  color:#fff;font-size:32px;cursor:pointer;font-weight:300;line-height:1;
+}
+
+/* ─── NEWS ─── */
+.news{background:var(--bg)}
+.news-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;margin-top:48px;
+}
+.news-card{
+  background:#fff;border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform .2s,box-shadow .2s;
+}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.news-card img{width:100%;height:180px;object-fit:cover;object-position:top}
+.news-body{padding:16px}
+.news-body p{font-size:13px;color:var(--text2);font-weight:500}
+
+/* ─── JOIN / WHATSAPP ─── */
+.join{
+  background:var(--green);
+  text-align:center;padding:80px 5%;
+}
+.join h2{color:#fff;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800}
+.join p{color:rgba(255,255,255,.8);font-size:15px;margin-top:12px;max-width:500px;margin-inline:auto}
+.join-btns{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.btn-wa{
+  background:#fff;color:#059669;
+  padding:14px 32px;border-radius:99px;font-weight:700;font-size:15px;
+  display:flex;align-items:center;gap:8px;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.btn-wa-outline{
+  border:2px solid rgba(255,255,255,.5);color:#fff;
+  padding:14px 32px;border-radius:99px;font-weight:700;font-size:15px;
+  transition:border-color .2s,transform .15s;
+}
+.btn-wa-outline:hover{border-color:#fff;transform:translateY(-2px)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--text);color:rgba(255,255,255,.6);
+  padding:48px 5% 32px;
+}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:40px;flex-wrap:wrap;padding-bottom:32px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.footer-brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff}
+.footer-brand h3{color:#fff;font-size:16px;font-weight:800;margin-top:10px}
+.footer-brand p{font-size:13px;margin-top:6px;max-width:220px;line-height:1.6}
+.footer-links h4{color:#fff;font-size:13px;font-weight:700;margin-bottom:14px}
+.footer-links a{display:block;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.footer-social a{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;color:rgba(255,255,255,.6);
+}
+.footer-social a:hover{background:var(--green);color:#fff}
+.footer-bottom{padding-top:24px;text-align:center;font-size:12px}
+
+/* ─── MOBILE ─── */
 @media(max-width:768px){
-  /* Nav */
-  #anav{padding:0 16px;height:48px}
-  .nlinks{display:none}
-  .ncta{font-size:10px;padding:7px 14px}
-
-  /* Beat boxes */
-  .beat{padding:56px 12px 0}
-  .beat-box{padding:20px 18px;border-radius:16px;max-width:100%}
-  .bh{font-size:clamp(1.5rem,7vw,2.2rem)!important}
-  .bb{font-size:13px}
-  .bpts li{font-size:12px}
-
-  /* 3D Logo in hero */
-  .logo-3d{width:80px;height:80px}
-  .orbit-ring{width:106px;height:106px;margin-top:-53px;margin-left:-53px}
-  .orbit-ring2{width:128px;height:128px;margin-top:-64px;margin-left:-64px}
-
-  /* Buttons */
-  .btn1,.btn2{padding:12px 20px;font-size:13px}
-
-  /* Stats band */
-  .stat-n{font-size:clamp(1.6rem,8vw,2.5rem)}
-
-  /* Social section */
-  #social-s .glass{padding:32px 20px}
-
-  /* Campaign cards */
-  #camp-s [style*="grid"]{grid-template-columns:1fr!important}
-
-  /* Donation widget */
-  #don-s .glass{padding:26px 18px}
-
-  /* Press cards */
-  #media-s [style*="grid"]{grid-template-columns:1fr!important}
-
-  /* Intro screen */
-  #lion-logo{width:120px;height:120px}
-  #intro-title{font-size:clamp(1.4rem,8vw,2rem)}
-  #intro-sub{font-size:11px}
-  #intro-welcome{font-size:14px}
-  #enter-hint kbd{font-size:11px;padding:3px 10px}
-  #enter-hint span{font-size:11px}
-
-  /* Footer */
-  footer{padding:32px 16px 20px}
-
-  /* Chatbot */
-  #chatbot-window{width:280px}
-
-  /* Tilt disable on mobile */
-  .ch:hover{transform:none;box-shadow:none}
-  .ch:active{transform:scale(.98)}
+  .nav-links{display:none}
+  section{padding:60px 5%}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-item:nth-child(2){border-right:none}
+  .stat-item:nth-child(3){border-right:1px solid var(--border)}
+  .gallery-grid{columns:2}
+  .footer-top{flex-direction:column}
 }
 @media(max-width:480px){
-  .beat-box{padding:16px 14px;border-radius:14px}
-  #lion-logo{width:100px;height:100px}
-  #enter-hint{display:none} /* on very small screens, tap hint instead */
+  .gallery-grid{columns:1}
+  .hero h1{font-size:1.8rem}
 }
 
-/* === 3D SPINNING LOGO === */
-@keyframes spin360{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
-@keyframes spin360slow{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
-@keyframes glowRing{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.6),0 0 30px rgba(16,185,129,.3)}50%{box-shadow:0 0 0 12px rgba(16,185,129,0),0 0 60px rgba(16,185,129,.7),0 0 100px rgba(16,185,129,.3)}}
-@keyframes orbRing{0%{transform:rotateZ(0deg)}100%{transform:rotateZ(360deg)}}
-.logo-3d-wrap{
-  perspective:600px;
-  display:inline-block;
-}
-.logo-3d{
-  width:110px;height:110px;
-  border-radius:50%;
-  background:#fff;
-  overflow:hidden;
-  animation:spin360 4s linear infinite;
-  transform-style:preserve-3d;
-  box-shadow:0 0 30px rgba(16,185,129,.6),0 0 60px rgba(16,185,129,.3);
-  transition:animation-duration .3s;
-  cursor:pointer;
-}
-.logo-3d:hover{animation-duration:1s}
-.logo-3d img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-/* Orbit ring around logo */
-.orbit-ring{
-  position:absolute;
-  top:50%;left:50%;
-  width:140px;height:140px;
-  margin-top:-70px;margin-left:-70px;
-  border-radius:50%;
-  border:2px solid rgba(16,185,129,.35);
-  animation:orbRing 3s linear infinite;
-  pointer-events:none;
-}
-.orbit-ring::before{
-  content:'';
-  position:absolute;
-  top:-4px;left:50%;
-  width:8px;height:8px;
-  background:#10b981;
-  border-radius:50%;
-  box-shadow:0 0 10px #10b981,0 0 20px #10b981;
-  transform:translateX(-50%);
-}
-.orbit-ring2{
-  position:absolute;
-  top:50%;left:50%;
-  width:165px;height:165px;
-  margin-top:-82px;margin-left:-82px;
-  border-radius:50%;
-  border:1px dashed rgba(52,211,153,.2);
-  animation:orbRing 5s linear infinite reverse;
-  pointer-events:none;
-}
-/* Preloader 3D logo */
-.pl-logo-3d-wrap{perspective:500px;display:inline-block;position:relative}
-.pl-logo-3d{width:90px;height:90px;border-radius:50%;background:#fff;overflow:hidden;animation:spin360 3.5s linear infinite;box-shadow:0 0 25px rgba(16,185,129,.5),0 0 50px rgba(16,185,129,.25)}
-.pl-logo-3d img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-
-/* ============================================
-   CINEMATIC LION INTRO - PURE CSS DRIVEN
-   ============================================ */
-#lion-intro{
-  position:fixed;inset:0;z-index:10000;
-  background:radial-gradient(ellipse at center,#0d2018 0%,#050b10 50%,#020204 100%);
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  overflow:hidden;
-  cursor:pointer;
-}
-/* Ambient glow bg */
-#lion-intro::before{
-  content:'';
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(16,185,129,.12),transparent);
-  animation:ambientPulse 3s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes ambientPulse{0%,100%{opacity:.5}50%{opacity:1}}
-
-/* Floating particles (CSS only) */
-#lion-intro .ip{
-  position:absolute;border-radius:50%;pointer-events:none;
-  animation:ipFloat linear infinite;
-}
-@keyframes ipFloat{
-  0%{transform:translateY(100vh) scale(0);opacity:0}
-  10%{opacity:.8}90%{opacity:.3}
-  100%{transform:translateY(-20vh) scale(1.5);opacity:0}
-}
-
-/* Lion wrap - immediate, no delay */
-#lion-wrap{
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-  animation:lionEntry .6s cubic-bezier(.34,1.56,.64,1) forwards;
-}
-@keyframes lionEntry{
-  from{opacity:0;transform:scale(.3)}
-  to{opacity:1;transform:scale(1)}
-}
-
-/* Explosion rings - CSS triggered */
-@keyframes explodeRing{
-  0%{transform:scale(.5);opacity:.9}
-  100%{transform:scale(3.5);opacity:0}
-}
-.exp-ring{
-  position:absolute;width:180px;height:180px;
-  border-radius:50%;border:2px solid rgba(16,185,129,.8);
-  pointer-events:none;
-}
-#er1{animation:explodeRing 1.4s .5s ease-out forwards;opacity:0}
-#er2{animation:explodeRing 1.4s .65s ease-out forwards;opacity:0}
-#er3{animation:explodeRing 1.4s .8s ease-out forwards;opacity:0}
-
-/* Orbit rings */
-.il-orbit{
-  position:absolute;border-radius:50%;
-  border:1.5px solid rgba(16,185,129,.4);
-  animation:orbRing 2.5s linear infinite;
-  pointer-events:none;
-}
-.il-orbit2{
-  position:absolute;border-radius:50%;
-  border:1px dashed rgba(52,211,153,.25);
-  animation:orbRing 4s linear infinite reverse;
-  pointer-events:none;
-}
-
-/* Lion logo */
-#lion-logo{
-  width:160px;height:160px;
-  border-radius:50%;background:#fff;
-  overflow:hidden;
-  animation:spin360 3s linear infinite;
-  box-shadow:0 0 60px rgba(16,185,129,.7),0 0 120px rgba(16,185,129,.35),0 0 200px rgba(16,185,129,.15);
-  position:relative;z-index:2;
-}
-#lion-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-
-/* Welcome text - pure CSS animation */
-#intro-text{
-  text-align:center;
-  margin-top:32px;
-  animation:fadeUp .7s .7s ease both;
-}
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(24px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-#intro-title{
-  font-family:'Poppins',sans-serif;
-  font-size:clamp(1.8rem,5vw,3.2rem);
-  font-weight:900;letter-spacing:.06em;
-  text-transform:uppercase;color:#fff;
-  overflow:hidden;white-space:nowrap;
-  animation:typeWriter 1s .9s steps(12) both;
-}
-@keyframes typeWriter{
-  from{width:0}
-  to{width:100%}
-}
-
-#intro-sub{
-  font-size:13px;font-weight:600;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:#10b981;margin-top:8px;
-  animation:fadeIn .8s 1.8s ease both;
-}
-#intro-welcome{
-  font-size:16px;color:rgba(255,255,255,.75);
-  margin-top:14px;font-style:italic;
-  animation:fadeIn .8s 2.3s ease both;
-}
-@keyframes fadeIn{
-  from{opacity:0}to{opacity:1}
-}
-
-/* Progress bar */
-#intro-bar-wrap{
-  margin-top:28px;width:220px;height:2px;
-  background:rgba(255,255,255,.08);
-  border-radius:99px;overflow:hidden;
-  animation:fadeIn .5s 2.5s ease both;
-}
-#intro-bar{
-  height:100%;
-  background:linear-gradient(90deg,#10b981,#34d399,#6ee7b7);
-  border-radius:99px;
-  animation:barGrow 1.2s 2.5s ease-out both;
-}
-@keyframes barGrow{
-  from{width:0}to{width:80%}
-}
-
-/* Enter hint */
-#enter-hint{
-  margin-top:22px;
-  animation:fadeIn .8s 3s ease both;
-  text-align:center;
-}
-@keyframes npHint{
-  0%,100%{opacity:.4;transform:translateY(0)}
-  50%{opacity:1;transform:translateY(-3px)}
-}
-
-/* Curtain split exit */
-#curtain-top,#curtain-bot{
-  position:absolute;left:0;right:0;height:50%;
-  background:#020204;z-index:10001;
-  transition:transform .9s cubic-bezier(.76,0,.24,1);
-}
-#curtain-top{top:0;transform:translateY(0)}
-#curtain-bot{bottom:0;transform:translateY(0)}
-#curtain-top.open{transform:translateY(-100%)}
-#curtain-bot.open{transform:translateY(100%)}
+/* ─── REVEAL ANIMATION ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
 
-<div id="spb"></div>
-
-
-
-<!-- BG CANVAS -->
-<canvas id="bgc" style="position:fixed;inset:0;z-index:-20;pointer-events:none"></canvas>
-<div style="position:fixed;top:-10%;right:-10%;width:50vw;height:50vh;background:radial-gradient(circle,rgba(16,185,129,.05),transparent 70%);z-index:-10;pointer-events:none"></div>
-<div style="position:fixed;bottom:-10%;left:-10%;width:50vw;height:50vh;background:radial-gradient(circle,rgba(59,130,246,.04),transparent 70%);z-index:-10;pointer-events:none"></div>
-
-<!-- APPLE NAV -->
-<nav id="anav">
-  <div style="display:flex;align-items:center;gap:10px">
-    <div style="width:28px;height:28px;background:#fff;border-radius:50%;overflow:hidden;flex-shrink:0">
-      <img src="/static/logo.png" alt="Logo" style="width:100%;height:100%;object-fit:cover">
-    </div>
-    <span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:15px;letter-spacing:-.02em;color:#fff">TEAM KAVACH</span>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="/static/logo.png" alt="Team Kavach Logo">
+    <span>TEAM KAVACH</span>
   </div>
-  <ul class="nlinks">
-    <li><a href="#social-s">Connect</a></li>
-    <li><a href="#camp-s">Campaigns</a></li>
-    <li><a href="#media-s">Press</a></li>
-    <li><a href="#don-s">Donate</a></li>
-    <li><a href="/admin" style="font-size:11px;padding:5px 12px;border:1px solid rgba(255,255,255,.12);border-radius:99px;">Admin</a></li>
-  </ul>
-  <a href="#don-s" class="ncta btn-r np">Donate ❤</a>
+  <div class="nav-links">
+    <a href="#programs">What We Do</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#news">Media</a>
+    <a href="#join">Join Us</a>
+  </div>
+  <a href="https://chat.whatsapp.com/KJcZJpg61sS5uGSErp0eBh?s=cl&p=a&ilr=2" target="_blank" class="nav-cta">Join WhatsApp</a>
 </nav>
 
-<!-- STORY SCROLLYTELLING -->
-<div id="story">
-  <div id="sticky">
-    <canvas id="sc"></canvas>
-
-    <!-- BEAT 0: HERO -->
-    <div class="beat vis" id="b0" style="padding-top:52px">
-      <!-- 3D SPINNING LOGO -->
-      <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:22px">
-        <div class="orbit-ring2"></div>
-        <div class="orbit-ring"></div>
-        <div class="logo-3d-wrap">
-          <div class="logo-3d"><img src="/static/logo.png" alt="Team Kavach"></div>
-        </div>
-      </div>
-      <div class="beat-box">
-        <p class="blabel">Lucknow Youth NGO · Since 2022</p>
-        <h1 class="bh" style="font-size:clamp(2.5rem,6vw,4.5rem)">Team <span class="gr">Kavach</span></h1>
-        <p class="bb">Silence the suffering. Serve those who need it most.</p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px;pointer-events:all">
-          <a href="#don-s" class="btn1 btn-r np">Donate Now ❤</a>
-          <button onclick="openVolunteerForm()" class="btn2 btn-r">Join the Movement</button>
-        </div>
-      </div>
-      <p style="margin-top:16px;font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.1em">↓ Scroll to explore ↓</p>
+<!-- HERO -->
+<section class="hero">
+  <img src="/static/hero_main.jpg" alt="Team Kavach in action — stationery distribution">
+  <div class="hero-overlay">
+    <div class="hero-tag">Lucknow's Youth NGO</div>
+    <h1>Serving Those Who<br>Need It Most</h1>
+    <p>We are a passionate group of young volunteers delivering education, warmth, and dignity to Lucknow's underserved communities.</p>
+    <div class="hero-btns">
+      <a href="https://chat.whatsapp.com/KJcZJpg61sS5uGSErp0eBh?s=cl&p=a&ilr=2" target="_blank" class="btn-white">Join Our Team</a>
+      <a href="#programs" class="btn-green">Our Work ↓</a>
     </div>
+  </div>
+</section>
 
-    <!-- BEAT 1: MISSION -->
-    <div class="beat" id="b1">
-      <div class="beat-box">
-        <p class="blabel">Our Foundation</p>
-        <h2 class="bh">Assembled for <span class="gr">impact.</span></h2>
-        <p class="bb">Every initiative is engineered from the ground up — volunteers, logistics, partnerships, and compassion — tuned for maximum reach across Lucknow.</p>
-        <ul class="bpts">
-          <li>500+ winter jackets distributed across Lucknow slums</li>
-          <li>350+ children supported through education drives</li>
-          <li>60+ active volunteers across 12 city districts</li>
-          <li>Verified by 3 major Lucknow publications</li>
-        </ul>
-      </div>
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" id="s1">0</div>
+      <div class="stat-label">Families Supported</div>
     </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" id="s2">0</div>
+      <div class="stat-label">Drives Completed</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" id="s3">0</div>
+      <div class="stat-label">Active Volunteers</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" id="s4">0</div>
+      <div class="stat-label">Children Reached</div>
+    </div>
+  </div>
+</section>
 
-    <!-- BEAT 2: CAMPAIGNS -->
-    <div class="beat" id="b2">
-      <div class="beat-box">
-        <p class="blabel">On-Ground Campaigns</p>
-        <h2 class="bh">Serving where it <span class="gr">matters most.</span></h2>
-        <p class="bb">From winter drives to stationery camps — our campaigns reach those society left behind.</p>
-        <ul class="bpts">
-          <li>🧥 Winter Jacket &amp; Clothing Distribution</li>
-          <li>🍱 Hot Meal &amp; Food Ration Drives</li>
-          <li>📚 Books, Stationery &amp; School Support</li>
-          <li>🏘️ Community Center Renovation</li>
-        </ul>
+<!-- WHAT WE DO -->
+<section class="programs" id="programs">
+  <div class="reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our Impact Programs</h2>
+    <p class="section-sub">From warm jackets in winter to books for bright futures — we show up where it matters most.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="prog-card reveal">
+      <div class="prog-img"><img src="/static/field3.jpg" alt="Jacket Distribution"></div>
+      <div class="prog-body">
+        <div class="prog-tag">Winter Drive</div>
+        <h3>Jacket & Cloth Distribution</h3>
+        <p>Every winter we distribute warm jackets, blankets and clothes to families living on the streets and in slums.</p>
       </div>
     </div>
-
-    <!-- BEAT 3: COMMUNITY -->
-    <div class="beat" id="b3">
-      <div class="beat-box">
-        <p class="blabel">Community Reach</p>
-        <h2 class="bh">1,500+ lives. <span class="gr">One mission.</span></h2>
-        <p class="bb">A growing network of volunteers, donors, and community leaders — united by a single purpose: serve Lucknow's most vulnerable with dignity.</p>
-        <ul class="bpts">
-          <li>Press-verified by Jan Sandesh, Amar Ujala &amp; Utsav Samachar</li>
-          <li>Section 8 registered NGO — transparent operations</li>
-          <li>80G tax exemption on all donations</li>
-          <li>Real-time WhatsApp &amp; Instagram community updates</li>
-        </ul>
+    <div class="prog-card reveal">
+      <div class="prog-img"><img src="/static/hero_main.jpg" alt="Education Drive"></div>
+      <div class="prog-body">
+        <div class="prog-tag">Education</div>
+        <h3>Stationery & Books Drive</h3>
+        <p>We provide notebooks, pens and books to underprivileged children so no child misses out on education.</p>
       </div>
     </div>
-
-    <!-- BEAT 4: CTA -->
-    <div class="beat" id="b4" style="padding-top:52px">
-      <div class="beat-box">
-        <p class="blabel">Join The Mission</p>
-        <h2 class="bh" style="font-size:clamp(2rem,5vw,4rem)">Be the change <span class="gr">Lucknow needs.</span></h2>
-        <p class="bb">Team Kavach — Engineered for compassion, built for community.</p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px;pointer-events:all">
-          <a href="#don-s" class="btn1 btn-r np">Support Our Mission ❤</a>
-          <a href="#media-s" class="btn2 btn-r">See Press Coverage</a>
-        </div>
-        <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,.4)">Verified NGO · Lucknow, Uttar Pradesh · Since 2022</p>
+    <div class="prog-card reveal">
+      <div class="prog-img"><img src="/static/field2.jpg" alt="Community Support"></div>
+      <div class="prog-body">
+        <div class="prog-tag">Community</div>
+        <h3>Community Support</h3>
+        <p>Our volunteers engage directly with communities — listening, helping, and building trust with families in need.</p>
+      </div>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-img"><img src="/static/rural_community.png" alt="Food Drive"></div>
+      <div class="prog-body">
+        <div class="prog-tag">Food Drive</div>
+        <h3>Food &amp; Ration Support</h3>
+        <p>We organize food distribution camps ensuring no family in Lucknow goes to sleep hungry.</p>
       </div>
     </div>
   </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="reveal" style="text-align:center">
+    <div class="section-label">Our Moments</div>
+    <h2 class="section-title">From the Field</h2>
+    <p class="section-sub" style="margin:12px auto 0">Real moments from our drives across Lucknow's communities.</p>
+  </div>
+  <div class="gallery-grid" style="margin-top:48px">
+    <img src="/static/hero_main.jpg"        alt="Stationery distribution with children" onclick="openLB(this)">
+    <img src="/static/field1.jpg"           alt="Volunteer with elderly beneficiary"     onclick="openLB(this)">
+    <img src="/static/field2.jpg"           alt="Community distribution drive"           onclick="openLB(this)">
+    <img src="/static/field3.jpg"           alt="Jacket distribution"                    onclick="openLB(this)">
+    <img src="/static/field4.jpg"           alt="Volunteer with beneficiary"             onclick="openLB(this)">
+    <img src="/static/field5.jpg"           alt="Jacket given to young man"              onclick="openLB(this)">
+    <img src="/static/field6.jpg"           alt="Team with beneficiaries"                onclick="openLB(this)">
+    <img src="/static/field7.jpg"           alt="Cloth distribution"                     onclick="openLB(this)">
+    <img src="/static/cloth_distribution.png" alt="Cloth distribution camp"             onclick="openLB(this)">
+    <img src="/static/stationery_camp.png"  alt="Stationery camp"                        onclick="openLB(this)">
+    <img src="/static/kids_paint.png"       alt="Kids painting activity"                 onclick="openLB(this)">
+    <img src="/static/volunteers_giving.png" alt="Volunteers giving supplies"            onclick="openLB(this)">
+    <img src="/static/child_campaign.png"   alt="Child campaign"                         onclick="openLB(this)">
+    <img src="/static/rural_community.png"  alt="Rural community outreach"               onclick="openLB(this)">
+    <img src="/static/team_photo_1.png"     alt="Team photo"                             onclick="openLB(this)">
+    <img src="/static/drive_photo_1.png"    alt="Drive photo"                            onclick="openLB(this)">
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLB()">
+  <span id="lb-close" onclick="closeLB()">×</span>
+  <img id="lb-img" src="" alt="">
 </div>
 
-<!-- STATS BAND -->
-<section class="rv" style="padding:64px 24px;background:rgba(255,255,255,.015);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)">
-  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px;text-align:center">
-    <div><p class="stat-n" data-count="1500">0</p><p style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);margin-top:4px">Followers Reached</p></div>
-    <div style="border-left:1px solid rgba(255,255,255,.06)"><p class="stat-n" data-count="500">0</p><p style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);margin-top:4px">Jackets Distributed</p></div>
-    <div style="border-left:1px solid rgba(255,255,255,.06)"><p class="stat-n" data-count="350">0</p><p style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);margin-top:4px">Kids Supported</p></div>
-    <div style="border-left:1px solid rgba(255,255,255,.06)"><p class="stat-n" data-count="60">0</p><p style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);margin-top:4px">Active Volunteers</p></div>
+<!-- NEWS / MEDIA -->
+<section class="news" id="news">
+  <div class="reveal">
+    <div class="section-label">Media Coverage</div>
+    <h2 class="section-title">In the News</h2>
+    <p class="section-sub">Our work recognised by local media across Lucknow.</p>
   </div>
-</section>
-
-<!-- SOCIAL CONNECT -->
-<section id="social-s" class="rv" style="padding:80px 24px">
-  <div style="max-width:680px;margin:0 auto;text-align:center">
-    <div class="glass ch" style="border-radius:32px;padding:52px 44px;border:1px solid rgba(255,255,255,.07)">
-      <p class="slabel">Connect Directly</p>
-      <h2 class="sh" style="margin-bottom:12px">Join Lucknow's Active Youth Force</h2>
-      <p class="sb" style="margin-bottom:36px;max-width:440px;margin-left:auto;margin-right:auto">Stay updated with live announcements of on-ground drives, volunteer callouts, and distribution camps.</p>
-      <div style="display:flex;flex-direction:column;gap:12px;max-width:340px;margin:0 auto">
-        <a href="https://www.instagram.com/team_kavach?igsh=aGRmZTZuOHRxODlj" target="_blank" class="ig btn-r" style="padding:14px;border-radius:99px;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
-          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-          Follow on Instagram
-        </a>
-        <a href="https://chat.whatsapp.com/KJcZJpg61sS5uGSErp0eBh?s=cl&p=a&ilr=2" id="whatsapp-join-btn" target="_blank" class="btn-r" style="padding:14px;border-radius:99px;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:#25D366;box-shadow:0 0 24px rgba(37,211,102,.5)">
-          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.16 1.449 4.825 1.451 5.423.002 9.835-4.394 9.839-9.814.001-2.624-1.013-5.093-2.856-6.937C16.613 1.993 14.16 1.012 11.99 1.013c-5.424 0-9.83 4.396-9.835 9.82-.001 1.97.519 3.896 1.503 5.607L2.6 20.158l4.047-1.004zM18.17 14.9c-.3-.149-1.764-.868-2.036-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.647.074-.3-.149-1.265-.465-2.41-1.483-.89-.792-1.49-1.77-1.664-2.07-.173-.299-.018-.46.131-.609.135-.133.3-.347.449-.52.149-.173.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.568-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.764-.719 2.012-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-          Join WhatsApp Group
-        </a>
-      </div>
+  <div class="news-grid">
+    <div class="news-card reveal">
+      <img src="/static/news_clip_amar_ujala.png" alt="Amar Ujala coverage">
+      <div class="news-body"><p>Amar Ujala — Team Kavach's community drive covered</p></div>
+    </div>
+    <div class="news-card reveal">
+      <img src="/static/news_clip_jan_sandesh.png" alt="Jan Sandesh coverage">
+      <div class="news-body"><p>Jan Sandesh — Volunteer efforts in Lucknow recognised</p></div>
+    </div>
+    <div class="news-card reveal">
+      <img src="/static/news_clip_unnati.png" alt="Unnati coverage">
+      <div class="news-body"><p>Unnati — Youth-led NGO making a difference</p></div>
     </div>
   </div>
 </section>
 
-<!-- CAMPAIGNS -->
-<section id="camp-s" style="padding:80px 24px">
-  <div style="max-width:1080px;margin:0 auto">
-    <div class="rv" style="text-align:center;margin-bottom:52px">
-      <p class="slabel">Our Channels</p>
-      <h2 class="sh">What We Do Together</h2>
-      <p class="sb" style="margin-top:8px;max-width:480px;margin-left:auto;margin-right:auto">Empowering Lucknow's underprivileged through unified, on-ground channels.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px">
-      <div class="rv glass ch" style="border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.07)">
-        <div style="height:190px;overflow:hidden;position:relative"><img src="/static/rural_community.png" alt="Sponsor Project" style="width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .4s"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,7,.85),transparent)"></div></div>
-        <div style="padding:26px"><p style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g);margin-bottom:8px">Community</p><h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:8px">Sponsor A Project</h3><p style="font-size:13px;color:var(--ts);line-height:1.6;margin-bottom:18px">Transform an entire school or community center with a contribution of Rs 5,00,000 or more.</p><button onclick="openVolunteerForm()" class="btn-r" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.28);color:#34d399;padding:9px 18px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s">Learn More →</button></div>
-      </div>
-      <div class="rv glass ch" style="border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.07)">
-        <div style="height:190px;overflow:hidden;position:relative"><img src="/static/kids_paint.png" alt="Support Campaign" style="width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .4s"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,7,.85),transparent)"></div></div>
-        <div style="padding:26px"><p style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g);margin-bottom:8px">Education</p><h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:8px">Support A Campaign</h3><p style="font-size:13px;color:var(--ts);line-height:1.6;margin-bottom:18px">Contribute to a specific fundraiser and be a part of the change you want to see in Lucknow.</p><button onclick="openVolunteerForm()" class="btn-r" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.28);color:#34d399;padding:9px 18px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s">Learn More →</button></div>
-      </div>
-      <div class="rv glass ch" style="border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.07)">
-        <div style="height:190px;overflow:hidden;position:relative"><img src="/static/volunteers_giving.png" alt="Joy of Giving" style="width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .4s"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,7,.85),transparent)"></div></div>
-        <div style="padding:26px"><p style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g);margin-bottom:8px">Give Back</p><h3 style="font-size:17px;font-weight:700;color:#fff;margin-bottom:8px">Joy Of Giving</h3><p style="font-size:13px;color:var(--ts);line-height:1.6;margin-bottom:18px">Doing good is good for everyone. Contribute any amount for the simple joy of giving back.</p><a href="#don-s" class="btn-r" style="background:linear-gradient(135deg,#10b981,#34d399);color:#fff;padding:9px 18px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none">Donate Now ❤</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DONATION WIDGET -->
-<section id="don-s" class="rv" style="padding:80px 24px;background:rgba(255,255,255,.01);border-top:1px solid rgba(255,255,255,.05)">
-  <div style="max-width:420px;margin:0 auto">
-    <div class="glass ch" style="border-radius:26px;padding:38px;text-align:center;border:1px solid rgba(255,255,255,.07)">
-      <p class="slabel">Make A Contribution</p>
-      <h2 style="font-size:21px;font-weight:800;color:#fff;margin-bottom:6px">Support Team Kavach</h2>
-      <p style="font-size:12px;color:var(--tm);margin-bottom:22px">Select a preset or enter a custom amount.</p>
-      <div style="margin-bottom:14px;text-align:left">
-        <label style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);display:block;margin-bottom:6px">Currency</label>
-        <select id="currency-select" style="width:100%;background:#0d0d14;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,.7);outline:none">
-          <option value="INR">Indian Rupee (₹)</option><option value="USD">US Dollar ($)</option><option value="EUR">Euro (€)</option><option value="GBP">British Pound (£)</option>
-        </select>
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:14px;justify-content:center">
-        <button onclick="setAmount(500)"  class="amount-btn btn-r" style="flex:1;padding:12px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0d0d14;color:rgba(255,255,255,.6);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s">500</button>
-        <button onclick="setAmount(1000)" class="amount-btn btn-r" style="flex:1;padding:12px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0d0d14;color:rgba(255,255,255,.6);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s">1K</button>
-        <button onclick="setAmount(5000)" class="amount-btn btn-r" style="flex:1;padding:12px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0d0d14;color:rgba(255,255,255,.6);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s">5K</button>
-        <button onclick="setAmount(10000)" class="amount-btn btn-r" style="flex:1;padding:12px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0d0d14;color:rgba(255,255,255,.6);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s">10K</button>
-      </div>
-      <div style="position:relative;margin-bottom:18px;text-align:left">
-        <span id="currency-symbol" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.4);font-weight:700;font-size:14px">₹</span>
-        <input type="number" id="custom-amount" placeholder="or enter custom amount" style="width:100%;background:#0d0d14;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px 12px 34px;font-size:13px;color:#fff;outline:none" onfocus="this.style.borderColor='rgba(16,185,129,.5)'" onblur="this.style.borderColor='rgba(255,255,255,.08)'">
-      </div>
-      <button onclick="proceedToModalStep1()" class="btn-r np" style="width:100%;padding:16px;background:linear-gradient(135deg,#10b981,#34d399);color:#fff;font-weight:700;font-size:14px;border-radius:99px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">Proceed to Donate →</button>
-    </div>
-  </div>
-</section>
-
-<!-- PRESS -->
-<section id="media-s" style="padding:80px 24px">
-  <div style="max-width:1000px;margin:0 auto">
-    <div class="rv" style="text-align:center;margin-bottom:52px">
-      <p class="slabel">Verified Proofs</p>
-      <h2 class="sh">Press Recognition</h2>
-      <p class="sb" style="margin-top:8px">Click any clipping to view the full article in high resolution.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;max-width:880px;margin:0 auto">
-      <div class="rv glass ch" style="border-radius:18px;overflow:hidden;padding:14px;border:1px solid rgba(255,255,255,.07)">
-        <div style="height:230px;overflow:hidden;border-radius:10px;cursor:zoom-in;position:relative" onclick="openLightbox('/static/news_clip_jan_sandesh.png','Jan Sandesh Times — Jan 2026')">
-          <img src="/static/news_clip_jan_sandesh.png" alt="Jan Sandesh" style="width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .3s">
-          <div class="lzo" style="position:absolute;inset:0;background:rgba(5,5,7,.45);opacity:0;transition:opacity .2s;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">🔍 Zoom</div>
-        </div>
-        <h4 style="font-weight:700;font-size:14px;color:#fff;margin-top:10px">Jan Sandesh Times</h4>
-        <p style="font-size:11px;color:var(--tm);margin-top:4px">उन्नति फाउंडेशन युवा कवच टीम ने जरूरतमंद बच्चों में बांटी खुशियां</p>
-      </div>
-      <div class="rv glass ch" style="border-radius:18px;overflow:hidden;padding:14px;border:1px solid rgba(255,255,255,.07)">
-        <div style="height:230px;overflow:hidden;border-radius:10px;cursor:zoom-in;position:relative" onclick="openLightbox('/static/news_clip_unnati.png','Utsav Samachar Daily')">
-          <img src="/static/news_clip_unnati.png" alt="Unnati" style="width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .3s">
-          <div class="lzo" style="position:absolute;inset:0;background:rgba(5,5,7,.45);opacity:0;transition:opacity .2s;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">🔍 Zoom</div>
-        </div>
-        <h4 style="font-weight:700;font-size:14px;color:#fff;margin-top:10px">Utsav Samachar Daily</h4>
-        <p style="font-size:11px;color:var(--tm);margin-top:4px">कवच टीम द्वारा झुग्गी बस्तियों में कपड़ों और भोजन का वितरण</p>
-      </div>
-      <div class="rv glass ch" style="border-radius:18px;overflow:hidden;padding:14px;border:1px solid rgba(255,255,255,.07)">
-        <div style="height:230px;overflow:hidden;border-radius:10px;cursor:zoom-in;position:relative" onclick="openLightbox('/static/news_clip_amar_ujala.png','Amar Ujala — Jan 2026')">
-          <img src="/static/news_clip_amar_ujala.png" alt="Amar Ujala" style="width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .3s">
-          <div class="lzo" style="position:absolute;inset:0;background:rgba(5,5,7,.45);opacity:0;transition:opacity .2s;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">🔍 Zoom</div>
-        </div>
-        <h4 style="font-weight:700;font-size:14px;color:#fff;margin-top:10px">Amar Ujala</h4>
-        <p style="font-size:11px;color:var(--tm);margin-top:4px">जरूरतमंदों में किताबों का वितरण, संस्थापक रोहित सिंह ने जागरूक किया</p>
-      </div>
+<!-- JOIN WHATSAPP -->
+<section class="join" id="join">
+  <div class="reveal">
+    <h2>Join Team Kavach Today</h2>
+    <p>Be part of Lucknow's youth movement. Every volunteer matters. Every act of kindness counts.</p>
+    <div class="join-btns">
+      <a href="https://chat.whatsapp.com/KJcZJpg61sS5uGSErp0eBh?s=cl&p=a&ilr=2" target="_blank" class="btn-wa">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.16 1.449 4.825 1.451 5.423.002 9.835-4.394 9.839-9.814.001-2.624-1.013-5.093-2.856-6.937C16.613 1.993 14.16 1.012 11.99 1.013c-5.424 0-9.83 4.396-9.835 9.82-.001 1.97.519 3.896 1.503 5.607L2.6 20.158l4.047-1.004zM18.17 14.9c-.3-.149-1.764-.868-2.036-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.647.074-.3-.149-1.265-.465-2.41-1.483-.89-.792-1.49-1.77-1.664-2.07-.173-.299-.018-.46.131-.609.135-.133.3-.347.449-.52.149-.173.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.568-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.764-.719 2.012-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        Join WhatsApp Group
+      </a>
+      <a href="https://www.instagram.com/team_kavach?igsh=aGRmZTZuOHRxODlj" target="_blank" class="btn-wa-outline">Follow on Instagram</a>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
-<footer style="padding:44px 24px 28px;border-top:1px solid rgba(255,255,255,.05);text-align:center">
-  <div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px">
-    <div style="display:flex;align-items:center;gap:10px"><img src="/static/logo.png" alt="Logo" style="width:30px;height:30px;border-radius:50%;background:#fff;object-fit:cover"><span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:14px;color:#fff">TEAM KAVACH NGO</span></div>
-    <div style="display:flex;gap:16px">
-      <a href="https://www.instagram.com/team_kavach?igsh=aGRmZTZuOHRxODlj" target="_blank" style="color:rgba(255,255,255,.35);transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.35)'"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-      <a href="https://chat.whatsapp.com/KJcZJpg61sS5uGSErp0eBh?s=cl&p=a&ilr=2" target="_blank" style="color:rgba(255,255,255,.35);transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.35)'"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.16 1.449 4.825 1.451 5.423.002 9.835-4.394 9.839-9.814.001-2.624-1.013-5.093-2.856-6.937C16.613 1.993 14.16 1.012 11.99 1.013c-5.424 0-9.83 4.396-9.835 9.82-.001 1.97.519 3.896 1.503 5.607L2.6 20.158l4.047-1.004zM18.17 14.9c-.3-.149-1.764-.868-2.036-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.647.074-.3-.149-1.265-.465-2.41-1.483-.89-.792-1.49-1.77-1.664-2.07-.173-.299-.018-.46.131-.609.135-.133.3-.347.449-.52.149-.173.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.568-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.764-.719 2.012-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg></a>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="/static/logo.png" alt="Team Kavach">
+      <h3>TEAM KAVACH</h3>
+      <p>Lucknow's youth-driven NGO — serving the responsibility of our city.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/team_kavach?igsh=aGRmZTZuOHRxODlj" target="_blank">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://chat.whatsapp.com/KJcZJpg61sS5uGSErp0eBh?s=cl&p=a&ilr=2" target="_blank">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.16 1.449 4.825 1.451 5.423.002 9.835-4.394 9.839-9.814.001-2.624-1.013-5.093-2.856-6.937C16.613 1.993 14.16 1.012 11.99 1.013c-5.424 0-9.83 4.396-9.835 9.82-.001 1.97.519 3.896 1.503 5.607L2.6 20.158l4.047-1.004zM18.17 14.9c-.3-.149-1.764-.868-2.036-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.647.074-.3-.149-1.265-.465-2.41-1.483-.89-.792-1.49-1.77-1.664-2.07-.173-.299-.018-.46.131-.609.135-.133.3-.347.449-.52.149-.173.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.568-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.764-.719 2.012-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+        </a>
+      </div>
     </div>
-    <p style="font-size:12px;color:var(--tm)">Registered Trust & Section 8 NGO · Lucknow-based Youth Coalition</p>
-    <p style="font-size:10px;color:rgba(255,255,255,.12)">© 2026 Team Kavach. All Rights Reserved.</p>
+    <div class="footer-links">
+      <h4>Our Work</h4>
+      <a href="#programs">Jacket Drive</a>
+      <a href="#programs">Education Drive</a>
+      <a href="#programs">Food Support</a>
+      <a href="#programs">Community Outreach</a>
+    </div>
+    <div class="footer-links">
+      <h4>Connect</h4>
+      <a href="https://chat.whatsapp.com/KJcZJpg61sS5uGSErp0eBh?s=cl&p=a&ilr=2" target="_blank">Join WhatsApp Group</a>
+      <a href="https://www.instagram.com/team_kavach?igsh=aGRmZTZuOHRxODlj" target="_blank">Instagram</a>
+      <a href="#news">Media Coverage</a>
+      <a href="#gallery">Photo Gallery</a>
+    </div>
+    <div class="footer-links">
+      <h4>Location</h4>
+      <a>Lucknow, Uttar Pradesh</a>
+      <a>India</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Team Kavach. Registered Trust & Section 8 NGO · Lucknow-based Youth Coalition</p>
   </div>
 </footer>
 
-<!-- LIGHTBOX -->
-<div id="lbx" style="display:none;position:fixed;inset:0;background:rgba(5,5,7,.95);backdrop-filter:blur(12px);z-index:1000;align-items:center;justify-content:center;padding:24px" onclick="closeLightbox()">
-  <button onclick="closeLightbox()" style="position:absolute;top:22px;right:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff;padding:0;border-radius:50%;cursor:pointer;width:38px;height:38px;font-size:16px;display:flex;align-items:center;justify-content:center">✕</button>
-  <div onclick="event.stopPropagation()" style="max-width:700px;width:100%;text-align:center">
-    <img id="lbi" src="" alt="" style="max-height:80vh;max-width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.07)">
-    <p id="lbc" style="margin-top:10px;font-size:13px;color:rgba(255,255,255,.5)"></p>
-  </div>
-</div>
-
-<!-- DONATION MODAL -->
-<div id="modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(5,5,7,.87);backdrop-filter:blur(10px);z-index:1000;align-items:center;justify-content:center;padding:24px">
-  <div id="payment-modal" style="background:#0a0a10;border:1px solid rgba(255,255,255,.08);border-radius:20px;width:100%;max-width:352px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6);transform:scale(.96);transition:transform .2s">
-    <div style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);padding:18px 20px;display:flex;align-items:center;gap:12px;position:relative">
-      <button onclick="handleModalBackAction()" style="background:rgba(255,255,255,.12);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">←</button>
-      <div><h4 id="modal-header-title" style="font-weight:700;font-size:13px;color:#fff">Team Kavach NGO</h4><p id="modal-header-subtitle" style="font-size:10px;color:rgba(255,255,255,.7);margin-top:2px">Amount Details</p></div>
-      <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;gap:4px">
-        <span id="indicator-dot-1" style="width:18px;height:4px;border-radius:99px;background:#fff;transition:all .3s"></span>
-        <span id="indicator-dot-2" style="width:8px;height:4px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .3s"></span>
-        <span id="indicator-dot-3" style="width:8px;height:4px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .3s"></span>
-      </div>
-    </div>
-    <div id="modal-step-1" style="padding:22px">
-      <label id="amount-words-label" style="font-size:11px;font-weight:700;color:rgba(255,255,255,.4);display:block;margin-bottom:6px">Five hundred rupees *</label>
-      <div style="position:relative"><span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.4);font-weight:700">₹</span><input type="text" id="modal-amount-input" readonly style="width:100%;background:#141420;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:11px 14px 11px 30px;color:#fff;font-weight:800;font-size:16px;outline:none"></div>
-      <div style="margin-top:14px;font-size:11px;color:rgba(255,255,255,.3);border-top:1px solid rgba(255,255,255,.05);padding-top:12px;display:flex;flex-direction:column;gap:6px">
-        <div style="display:flex;justify-content:space-between"><span>NGO Trust</span><span style="color:rgba(255,255,255,.6)">Team Kavach Lucknow</span></div>
-        <div style="display:flex;justify-content:space-between"><span>Exemption</span><span style="color:rgba(255,255,255,.6)">80G tax benefit</span></div>
-      </div>
-    </div>
-    <div id="modal-step-2" style="padding:22px;display:none;flex-direction:column;gap:11px">
-      <div><label style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);display:block;margin-bottom:4px">Email *</label><input type="email" id="donor-email" placeholder="Email" style="width:100%;background:#141420;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:9px 13px;font-size:12px;color:#fff;outline:none"></div>
-      <div><label style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);display:block;margin-bottom:4px">Phone *</label><input type="tel" id="donor-phone" placeholder="Phone" style="width:100%;background:#141420;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:9px 13px;font-size:12px;color:#fff;outline:none"></div>
-      <div><label style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);display:block;margin-bottom:4px">PAN Card *</label><input type="text" id="donor-pan" placeholder="PAN Card Number" style="width:100%;background:#141420;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:9px 13px;font-size:12px;color:#fff;outline:none;text-transform:uppercase"></div>
-    </div>
-    <div id="modal-step-3" style="padding:22px;display:none;text-align:center">
-      <p style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:12px">Scan UPI QR to complete payment</p>
-      <div style="background:#fff;padding:10px;border-radius:10px;display:inline-block;margin-bottom:12px"><svg width="116" height="116" viewBox="0 0 100 100" fill="currentColor" style="color:#050507"><rect width="100" height="100" fill="white"/><rect x="5" y="5" width="20" height="20" fill="black"/><rect x="10" y="10" width="10" height="10" fill="white"/><rect x="75" y="5" width="20" height="20" fill="black"/><rect x="80" y="10" width="10" height="10" fill="white"/><rect x="5" y="75" width="20" height="20" fill="black"/><rect x="10" y="80" width="10" height="10" fill="white"/><rect x="35" y="35" width="30" height="30" fill="black"/><rect x="40" y="40" width="20" height="20" fill="white"/><rect x="45" y="45" width="10" height="10" fill="black"/></svg></div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#ef4444;font-weight:600"><span style="width:5px;height:5px;background:#ef4444;border-radius:50%;animation:pulse 1s infinite"></span>Expires: <span id="payment-timer">05:00</span></div>
-      <div style="margin-top:10px;background:#141420;border:1px solid rgba(255,255,255,.05);border-radius:9px;padding:9px;font-size:10px;color:rgba(255,255,255,.4);line-height:1.5">SBI/HDFC: 80G tax benefit logs forwarded to registered email automatically.</div>
-    </div>
-    <div style="border-top:1px solid rgba(255,255,255,.05);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.02)">
-      <span id="footer-amount-display" style="font-family:'Poppins',sans-serif;font-weight:800;font-size:15px;color:#fff">₹ 500.00</span>
-      <button onclick="handleModalNextAction()" id="modal-next-btn" class="btn-r" style="background:#fff;color:#050507;font-weight:700;font-size:12px;padding:9px 20px;border-radius:99px;border:none;cursor:pointer;transition:all .2s">Next</button>
-    </div>
-  </div>
-</div>
-
-<!-- VOLUNTEER MODAL -->
-<div id="volunteer-modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(5,5,7,.87);backdrop-filter:blur(10px);z-index:1000;align-items:center;justify-content:center;padding:24px">
-  <div style="background:#0a0a10;border:1px solid rgba(255,255,255,.08);border-radius:22px;width:100%;max-width:348px;padding:26px;position:relative">
-    <button onclick="closeVolunteerModal()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,.05);border:none;color:rgba(255,255,255,.6);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
-    <p class="slabel" style="margin-bottom:4px">Join Us</p>
-    <h3 style="font-size:18px;font-weight:800;color:#fff;margin-bottom:4px">Volunteer Application</h3>
-    <p style="font-size:12px;color:var(--tm);margin-bottom:18px">Register to join Team Kavach drives in Lucknow.</p>
-    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px">
-      <input type="text" id="vol-name" placeholder="Full Name *" style="background:#141420;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:9px 13px;font-size:12px;color:#fff;outline:none;width:100%">
-      <input type="email" id="vol-email" placeholder="Email Address *" style="background:#141420;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:9px 13px;font-size:12px;color:#fff;outline:none;width:100%">
-      <input type="tel" id="vol-phone" placeholder="Phone Number *" style="background:#141420;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:9px 13px;font-size:12px;color:#fff;outline:none;width:100%">
-      <select id="vol-role" style="background:#141420;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:9px 13px;font-size:12px;color:rgba(255,255,255,.7);outline:none;width:100%">
-        <option value="On-Ground Distribution">Field Coordinator</option><option value="Volunteer coordinator">Drive Mobilizer</option><option value="Mentor">Education Mentor</option>
-      </select>
-    </div>
-    <button onclick="submitVolunteerRegistration()" class="btn-r np" style="width:100%;padding:13px;background:linear-gradient(135deg,#10b981,#34d399);color:#fff;font-weight:700;font-size:14px;border-radius:99px;border:none;cursor:pointer">Submit Registration</button>
-  </div>
-</div>
-
-<!-- GLOBAL ALERT -->
-<div id="global-alert" style="position:fixed;top:22px;right:22px;z-index:2000;max-width:310px;width:100%;background:#0c0c14;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;display:flex;gap:11px;transform:translateX(110%);opacity:0;transition:all .35s cubic-bezier(.16,1,.3,1);pointer-events:none">
-  <div style="width:34px;height:34px;background:rgba(16,185,129,.1);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#10b981;font-size:16px">✓</div>
-  <div><h4 id="alert-title" style="font-weight:700;font-size:13px;color:#fff"></h4><p id="alert-msg" style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px"></p></div>
-</div>
-
-<!-- CHATBOT -->
-<div style="position:fixed;bottom:22px;right:22px;z-index:500">
-  <button onclick="toggleChatbot()" class="btn-r" style="width:54px;height:54px;background:linear-gradient(135deg,#10b981,#34d399);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(16,185,129,.4);position:relative;transition:transform .2s" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
-    <svg width="24" height="24" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-    <span style="position:absolute;top:0;right:0;width:11px;height:11px;background:#ef4444;border-radius:50%;border:2px solid #050507"></span>
-  </button>
-  <div id="chatbot-window" style="position:absolute;bottom:66px;right:0;width:310px;background:#0a0a10;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.6);opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;transition:all .22s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;height:370px">
-    <div style="background:#141420;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.05)">
-      <div style="display:flex;align-items:center;gap:8px">
-        <img src="/static/logo.png" alt="Logo" style="width:22px;height:22px;border-radius:50%;background:#fff;object-fit:cover">
-        <div><p style="font-weight:700;font-size:12px;color:#fff">Kavach Sahayak</p><p style="font-size:9px;color:#10b981">● Online</p></div>
-      </div>
-      <button onclick="toggleChatbot()" style="background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:16px">✕</button>
-    </div>
-    <div id="chat-messages" style="flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px">
-      <div style="display:flex;gap:7px;align-items:flex-start">
-        <div style="width:18px;height:18px;background:#1e293b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:rgba(255,255,255,.5);flex-shrink:0">KS</div>
-        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px 11px;font-size:11px;color:rgba(255,255,255,.7);line-height:1.5;max-width:82%">Namaste! Main Kavach Sahayak hoon. Aapki kaise madad kar sakta hoon?</div>
-      </div>
-      <div id="chat-actions" style="display:flex;flex-direction:column;gap:5px;padding-left:25px">
-        <button onclick="triggerChatAction('madad')" style="text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:7px 11px;font-size:11px;font-weight:600;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:space-between" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='rgba(255,255,255,.03)'"><span>🚨 Madad Maangein</span><span style="color:rgba(255,255,255,.3)">→</span></button>
-        <button onclick="triggerChatAction('judna')" style="text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:7px 11px;font-size:11px;font-weight:600;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:space-between" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='rgba(255,255,255,.03)'"><span>🤝 Judna Chahien</span><span style="color:rgba(255,255,255,.3)">→</span></button>
-        <button onclick="triggerChatAction('donate')" style="text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:7px 11px;font-size:11px;font-weight:600;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:space-between" onmouseover="this.style.background='rgba(255,255,255,.07)'" onmouseout="this.style.background='rgba(255,255,255,.03)'"><span>💳 Donate Karein</span><span style="color:rgba(255,255,255,.3)">→</span></button>
-      </div>
-      <div id="chat-dynamic-form" style="display:none;background:#141420;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px">
-        <h6 id="chat-form-title" style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.05)">Form</h6>
-        <div id="chat-form-fields" style="display:flex;flex-direction:column;gap:7px"></div>
-        <div style="display:flex;gap:7px;margin-top:9px">
-          <button onclick="cancelChatForm()" style="flex:1;background:#1e293b;border:none;color:rgba(255,255,255,.5);font-size:10px;font-weight:700;padding:7px;border-radius:7px;cursor:pointer">Cancel</button>
-          <button onclick="submitChatForm()" id="chat-form-submit-btn" style="flex:2;background:linear-gradient(135deg,#10b981,#34d399);border:none;color:#fff;font-size:10px;font-weight:700;padding:7px;border-radius:7px;cursor:pointer">Submit</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-// ── GLOBALS ──
-let selAmt=500,selCur='INR',activeStep=1,timerInt=null,chatType='';
-
-// ── BG CANVAS ──
-const bgC=document.getElementById('bgc'),bgX=bgC.getContext('2d');
-let bps=[];
-function rbg(){bgC.width=window.innerWidth;bgC.height=window.innerHeight}
-window.addEventListener('resize',rbg);rbg();
-class BP{constructor(){this.r()}r(){this.x=Math.random()*bgC.width;this.y=Math.random()*bgC.height;this.s=Math.random()*1.1+.3;this.vx=(Math.random()-.5)*.1;this.vy=(Math.random()-.5)*.1;this.o=Math.random()*.35+.08}u(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>bgC.width)this.vx*=-1;if(this.y<0||this.y>bgC.height)this.vy*=-1}d(){bgX.fillStyle=`rgba(16,185,129,${this.o})`;bgX.beginPath();bgX.arc(this.x,this.y,this.s,0,Math.PI*2);bgX.fill()}}
-(function ibg(){const n=Math.min(55,Math.floor(window.innerWidth/22));for(let i=0;i<n;i++)bps.push(new BP());(function a(){bgX.clearRect(0,0,bgC.width,bgC.height);bps.forEach(p=>{p.u();p.d()});requestAnimationFrame(a)})()})();
-
-// ── STORY CANVAS ──
-const sC=document.getElementById('sc'),sX=sC.getContext('2d');
-let sW,sH,sP=0;
-function rsc(){sW=sC.width=window.innerWidth;sH=sC.height=window.innerHeight}
-window.addEventListener('resize',rsc);rsc();
-const PODS=[{e:'🧥',l:'Clothing',c:'#10b981',tx:-1,ty:-1},{e:'🍱',l:'Food',c:'#f59e0b',tx:1,ty:-1},{e:'📚',l:'Education',c:'#3b82f6',tx:-1,ty:1},{e:'🏘️',l:'Community',c:'#a78bfa',tx:1,ty:1}];
-function lerp(a,b,t){return a+(b-a)*t}
-function eio(t){return t<.5?2*t*t:-1+(4-2*t)*t}
-function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
-function h2r(h,a){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return`rgba(${r},${g},${b},${a})`}
-
-const LI=new Image();LI.src='/static/logo.png';
-
-function drawStory(p){
-  sX.clearRect(0,0,sW,sH);
-  const cx=sW/2,cy=sH/2,R=Math.min(sW,sH)*.115;
-  let spread=0;
-  if(p<.15)spread=0;
-  else if(p<.40)spread=eio(clamp((p-.15)/.25,0,1))*.65;
-  else if(p<.65)spread=.65+eio(clamp((p-.40)/.25,0,1))*.35;
-  else if(p<.85)spread=1-eio(clamp((p-.65)/.2,0,1))*.15;
-  else spread=.85-eio(clamp((p-.85)/.15,0,1))*.85;
-
-  const dist=Math.min(sW,sH)*.23*spread;
-  const cAlpha=1-spread*.62;
-
-  // core glow
-  if(cAlpha>.04){
-    const g=sX.createRadialGradient(cx,cy,0,cx,cy,R*3.5);
-    g.addColorStop(0,`rgba(16,185,129,${.18*cAlpha})`);g.addColorStop(.5,`rgba(16,185,129,${.05*cAlpha})`);g.addColorStop(1,'rgba(16,185,129,0)');
-    sX.fillStyle=g;sX.fillRect(0,0,sW,sH);
-    // shield
-    const sr=R*lerp(1,.55,spread);
-    sX.save();sX.beginPath();
-    sX.moveTo(cx,cy-sr*1.3);sX.bezierCurveTo(cx+sr,cy-sr*1.3,cx+sr,cy,cx,cy+sr*.8);sX.bezierCurveTo(cx-sr,cy,cx-sr,cy-sr*1.3,cx,cy-sr*1.3);
-    sX.closePath();sX.fillStyle=`rgba(16,185,129,${.18*cAlpha})`;sX.fill();sX.strokeStyle=`rgba(52,211,153,${.85*cAlpha})`;sX.lineWidth=1.5;sX.stroke();sX.restore();
-    // logo
-    if(LI.complete){sX.save();sX.globalAlpha=cAlpha;const ls=R*.95;sX.beginPath();sX.arc(cx,cy,ls/2,0,Math.PI*2);sX.clip();sX.fillStyle='white';sX.fill();sX.drawImage(LI,cx-ls/2,cy-ls/2,ls,ls);sX.restore()}
-  }
-
-  // pods
-  PODS.forEach((pod,i)=>{
-    const pA=spread>.05?clamp(spread*1.6,0,1):0;
-    if(pA<.01)return;
-    const px=cx+pod.tx*dist,py=cy+pod.ty*dist;
-    const pr=R*.52*lerp(.45,1,pA);
-    // glow
-    if(spread>.3){const pg=sX.createRadialGradient(px,py,0,px,py,R*1.6);pg.addColorStop(0,h2r(pod.c,.18*pA));pg.addColorStop(1,'transparent');sX.fillStyle=pg;sX.beginPath();sX.arc(px,py,R*1.6,0,Math.PI*2);sX.fill()}
-    // line to center
-    sX.save();sX.strokeStyle=h2r(pod.c,.12*pA);sX.lineWidth=1;sX.setLineDash([4,4]);sX.beginPath();sX.moveTo(cx,cy);sX.lineTo(px,py);sX.stroke();sX.setLineDash([]);sX.restore();
-    // circle
-    sX.save();sX.globalAlpha=pA;sX.fillStyle=h2r(pod.c,.09);sX.strokeStyle=h2r(pod.c,.7);sX.lineWidth=1.5;sX.beginPath();sX.arc(px,py,pr,0,Math.PI*2);sX.fill();sX.stroke();
-    sX.font=`${pr*.95}px serif`;sX.textAlign='center';sX.textBaseline='middle';sX.fillStyle='white';sX.fillText(pod.e,px,py);
-    if(spread>.48){sX.font=`bold 11px Inter,sans-serif`;sX.fillStyle=`rgba(255,255,255,${pA*.78})`;sX.fillText(pod.l,px,py+pr+15)}
-    sX.restore();
-    // moving dot
-    if(spread>.12&&spread<.92){const t=((Date.now()/1100)+i*.25)%1;sX.fillStyle=h2r(pod.c,(1-Math.abs(t-.5)*2)*.6*spread);sX.beginPath();sX.arc(lerp(cx,px,t),lerp(cy,py,t),2.2,0,Math.PI*2);sX.fill()}
-  });
-}
-(function sl(){drawStory(sP);requestAnimationFrame(sl)})();
-
-// Site seedhi khulti hai — koi welcome screen nahi
-initReveal();
-initStats();
-
-// ── SCROLL ──
-const beats=[[0,.19],[.13,.44],[.38,.68],[.62,.88],[.81,1]];
-window.addEventListener('scroll',()=>{
-  const y=window.pageYOffset,total=document.documentElement.scrollHeight-window.innerHeight;
-  document.getElementById('spb').style.width=(y/total*100)+'%';
-  const nav=document.getElementById('anav');
-  y>50?nav.classList.add('s'):nav.classList.remove('s');
-  const sec=document.getElementById('story'),r=sec.getBoundingClientRect();
-  sP=Math.max(0,Math.min(1,-r.top/(sec.offsetHeight-window.innerHeight)));
-  beats.forEach(([s,e],i)=>{
-    const b=document.getElementById('b'+i);if(!b)return;
-    (sP>=s&&sP<=e)?b.classList.add('vis'):b.classList.remove('vis');
-  });
-});
-
-// ── REVEAL ──
-function initReveal(){
-  const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.07});
-  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
-}
-
-// ── STAT COUNTERS ──
-function initStats(){
-  const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,tg=parseInt(el.dataset.count),step=tg/55;let c=0;const iv=setInterval(()=>{c+=step;if(c>=tg){c=tg;clearInterval(iv)}el.textContent=Math.floor(c).toLocaleString()+'+'},25);obs.unobserve(el)})},{threshold:.4});
-  document.querySelectorAll('.stat-n').forEach(el=>obs.observe(el));
-}
-
-// ── EFFECT 1: RIPPLE ──
-function addRipple(e){const el=e.currentTarget,r=el.getBoundingClientRect(),sz=Math.max(r.width,r.height)*1.5,x=e.clientX-r.left-sz/2,y=e.clientY-r.top-sz/2,rip=document.createElement('span');rip.className='rip';rip.style.cssText=`width:${sz}px;height:${sz}px;left:${x}px;top:${y}px`;el.appendChild(rip);rip.addEventListener('animationend',()=>rip.remove())}
-document.querySelectorAll('button,a').forEach(el=>{el.style.position='relative';el.style.overflow='hidden';el.addEventListener('click',addRipple)});
-
-// ── EFFECT 2: SPARKS ──
-const SC=['#10b981','#34d399','#6ee7b7','#fbbf24','#f472b6','#fff'];
-document.addEventListener('click',e=>{
-  if(e.target.closest('#modal-backdrop,#lbx,#volunteer-modal-backdrop,#pl'))return;
-  for(let i=0;i<12;i++){const sp=document.createElement('div');sp.className='spark';const a=(Math.PI*2/12)*i+Math.random()*.4,d=50+Math.random()*70,s=3+Math.random()*5,c=SC[Math.floor(Math.random()*SC.length)];
-  sp.style.cssText=`left:${e.clientX-s/2}px;top:${e.clientY-s/2}px;width:${s}px;height:${s}px;background:${c};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;box-shadow:0 0 8px ${c}`;
-  document.body.appendChild(sp);sp.addEventListener('animationend',()=>sp.remove())}
-});
-
-// ── EFFECT 3: MAGNETIC ──
-document.querySelectorAll('.ncta,.btn1').forEach(btn=>{
-  btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)*.28,dy=(e.clientY-r.top-r.height/2)*.28;btn.style.transform=`translate(${dx}px,${dy}px) scale(1.05)`});
-  btn.addEventListener('mouseleave',()=>{btn.style.transform=''});
-});
-
-// ── EFFECT 4: 3D TILT ON CARDS ──
-document.querySelectorAll('.ch').forEach(c=>{
-  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientY-r.top-r.height/2)/18,y=(e.clientX-r.left-r.width/2)/18;c.style.transform=`perspective(900px) rotateX(${-x}deg) rotateY(${y}deg) translateY(-5px)`});
-  c.addEventListener('mouseleave',()=>{c.style.transform=''});
-});
-
-// ── EFFECT 5: CURSOR TRAIL ──
-const TC=['rgba(16,185,129,.8)','rgba(52,211,153,.7)','rgba(59,130,246,.6)','rgba(167,139,250,.5)','rgba(110,231,183,.6)'];
-let ti=0,lt=0;
-document.addEventListener('mousemove',e=>{const n=Date.now();if(n-lt<30)return;lt=n;const d=document.createElement('div');d.className='trail';const s=6+Math.random()*8,col=TC[ti++%TC.length];d.style.cssText=`left:${e.clientX-s/2}px;top:${e.clientY-s/2}px;width:${s}px;height:${s}px;background:${col};box-shadow:0 0 10px ${col}`;document.body.appendChild(d);d.addEventListener('animationend',()=>d.remove())});
-
-// ── NEWS HOVER ──
-document.querySelectorAll('.lzo').forEach(ov=>{const wrap=ov.parentElement,img=wrap.querySelector('img');wrap.addEventListener('mouseenter',()=>{img&&(img.style.transform='scale(1.04)');ov.style.opacity='1'});wrap.addEventListener('mouseleave',()=>{img&&(img.style.transform='scale(1)');ov.style.opacity='0'})});
-
-// ── DONATION ──
-function setAmount(a){selAmt=a;document.getElementById('custom-amount').value='';document.querySelectorAll('.amount-btn').forEach(b=>{const v=b.innerText==='1K'?1000:b.innerText==='5K'?5000:b.innerText==='10K'?10000:parseInt(b.innerText);b.style.borderColor=v===a?'#10b981':'rgba(255,255,255,.1)';b.style.color=v===a?'#10b981':'rgba(255,255,255,.6)';b.style.background=v===a?'rgba(16,185,129,.08)':'#0d0d14'})}
-document.getElementById('currency-select').addEventListener('change',e=>{selCur=e.target.value;document.getElementById('currency-symbol').innerText={INR:'₹',USD:'$',EUR:'€',GBP:'£'}[selCur]||'₹'});
-function proceedToModalStep1(){const v=document.getElementById('custom-amount').value;let a=v?parseFloat(v):selAmt;if(isNaN(a)||a<=0){alert('Please enter a valid amount');return}selAmt=a;const sym={INR:'₹',USD:'$',EUR:'€',GBP:'£'}[selCur]||'₹';document.getElementById('amount-words-label').innerText=getAmtWords(a);document.getElementById('modal-amount-input').value=a.toFixed(2);document.getElementById('footer-amount-display').innerText=`${sym} ${a.toLocaleString(undefined,{minimumFractionDigits:2})}`;activeStep=1;updModal();const bd=document.getElementById('modal-backdrop');bd.style.display='flex';setTimeout(()=>document.getElementById('payment-modal').style.transform='scale(1)',50)}
-function closePaymentModal(){document.getElementById('payment-modal').style.transform='scale(.96)';setTimeout(()=>document.getElementById('modal-backdrop').style.display='none',200);if(timerInt)clearInterval(timerInt)}
-function updModal(){const steps=['modal-step-1','modal-step-2','modal-step-3'];steps.forEach((id,i)=>{const el=document.getElementById(id);el.style.display=i===activeStep-1?(i===0?'block':'flex'):'none'});const ts=['Team Kavach NGO','Kavach Donor Details','Razorpay Secure Gateway'],ss=['Amount Details','User Details','UPI Payment'];document.getElementById('modal-header-title').innerText=ts[activeStep-1];document.getElementById('modal-header-subtitle').innerText=ss[activeStep-1];['indicator-dot-1','indicator-dot-2','indicator-dot-3'].forEach((id,i)=>{const d=document.getElementById(id);d.style.width=i===activeStep-1?'18px':'8px';d.style.background=i===activeStep-1?'#fff':'rgba(255,255,255,.35)'});const btn=document.getElementById('modal-next-btn');if(activeStep===3){btn.innerText='Simulate Success';btn.style.background='linear-gradient(135deg,#10b981,#34d399)';btn.style.color='#fff';startTimer()}else{btn.innerText=activeStep===2?'Proceed to Pay':'Next';btn.style.background='#fff';btn.style.color='#050507'}}
-function handleModalNextAction(){if(activeStep===1){activeStep=2;updModal()}else if(activeStep===2){const e=document.getElementById('donor-email').value,p=document.getElementById('donor-phone').value,pan=document.getElementById('donor-pan').value;if(!e||!p||!pan){alert('Please fill all fields');return}if(pan.length!==10){alert('PAN must be 10 characters');return}activeStep=3;updModal()}else mockPay()}
-function handleModalBackAction(){if(activeStep===1)closePaymentModal();else{activeStep--;updModal();if(timerInt)clearInterval(timerInt)}}
-function startTimer(){let t=300;if(timerInt)clearInterval(timerInt);timerInt=setInterval(()=>{const m=Math.floor(t/60),s=t%60;document.getElementById('payment-timer').innerText=`${m<10?'0'+m:m}:${s<10?'0'+s:s}`;if(--t<0){clearInterval(timerInt);alert('Payment timed out');closePaymentModal()}},1000)}
-async function mockPay(){const e=document.getElementById('donor-email').value,p=document.getElementById('donor-phone').value,pan=document.getElementById('donor-pan').value;const r=await fetch('/api/donations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({donor_email:e,phone:p,pan_card:pan,amount:selAmt,currency:selCur,status:'Success'})});if(r.ok){closePaymentModal();showAlert('Donation Complete!',`₹${selAmt} received. Receipt logged`);['donor-email','donor-phone','donor-pan','custom-amount'].forEach(id=>document.getElementById(id).value='')}}
-function getAmtWords(a){return{500:'Five hundred rupees *',1000:'One thousand rupees *',5000:'Five thousand rupees *',10000:'Ten thousand rupees *'}[a]||`${a.toLocaleString()} ${selCur==='INR'?'rupees':'units'} *`}
-
-// ── LIGHTBOX ──
-function openLightbox(src,cap){document.getElementById('lbi').src=src;document.getElementById('lbc').innerText=cap;document.getElementById('lbx').style.display='flex'}
-function closeLightbox(){document.getElementById('lbx').style.display='none'}
-
-// ── VOLUNTEER ──
-function openVolunteerForm(){document.getElementById('volunteer-modal-backdrop').style.display='flex'}
-function closeVolunteerModal(){document.getElementById('volunteer-modal-backdrop').style.display='none'}
-async function submitVolunteerRegistration(){const n=document.getElementById('vol-name').value,e=document.getElementById('vol-email').value,p=document.getElementById('vol-phone').value,r=document.getElementById('vol-role').value;if(!n||!e||!p){alert('Please fill all fields');return}const res=await fetch('/api/volunteers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,email:e,phone:p,role:r})});if(res.ok){closeVolunteerModal();showAlert('Application Received!','Thank you for joining Team Kavach!');['vol-name','vol-email','vol-phone'].forEach(id=>document.getElementById(id).value='')}}
-
-// ── CHATBOT ──
-function toggleChatbot(){const w=document.getElementById('chatbot-window'),h=w.style.opacity==='0'||!w.style.opacity;w.style.opacity=h?'1':'0';w.style.transform=h?'translateY(0) scale(1)':'translateY(12px) scale(.96)';w.style.pointerEvents=h?'all':'none'}
-function triggerChatAction(type){const f=document.getElementById('chat-dynamic-form'),flds=document.getElementById('chat-form-fields'),title=document.getElementById('chat-form-title'),sbtn=document.getElementById('chat-form-submit-btn');chatType=type;if(type==='donate'){toggleChatbot();document.getElementById('don-s').scrollIntoView({behavior:'smooth'});return}f.style.display='block';flds.innerHTML='';const inp=(t,id,ph)=>`<input type="${t}" id="${id}" placeholder="${ph}" style="width:100%;background:#0a0a10;border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:6px 10px;font-size:11px;color:#fff;outline:none">`;if(type==='madad'){title.innerText='🚨 Urgent Aid Request';sbtn.innerText='Request Aid';flds.innerHTML=inp('text','cr-n','Your Name')+inp('tel','cr-c','Phone')+inp('text','cr-l','Location in Lucknow')+`<select id="cr-t" style="width:100%;background:#0a0a10;border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:6px 10px;font-size:11px;color:rgba(255,255,255,.6);outline:none"><option>Food Support</option><option>Medical Assistance</option><option>Educational Support</option></select>`}else{title.innerText='🤝 Volunteer Registration';sbtn.innerText='Submit';flds.innerHTML=inp('text','cv-n','Name')+inp('email','cv-e','Email')+inp('tel','cv-p','Phone')}}
-function cancelChatForm(){document.getElementById('chat-dynamic-form').style.display='none'}
-async function submitChatForm(){if(chatType==='madad'){const n=document.getElementById('cr-n')?.value,c=document.getElementById('cr-c')?.value,l=document.getElementById('cr-l')?.value,t=document.getElementById('cr-t')?.value;if(!n||!c||!l){alert('Fill all fields');return}const r=await fetch('/api/help_requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requester_name:n,contact:c,location:l,assistance_type:t})});if(r.ok){cancelChatForm();showAlert('Request Submitted','Team Kavach will contact you shortly')}}else{const n=document.getElementById('cv-n')?.value,e=document.getElementById('cv-e')?.value,p=document.getElementById('cv-p')?.value;if(!n||!e||!p){alert('Fill all fields');return}const r=await fetch('/api/volunteers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,email:e,phone:p,role:'Volunteer'})});if(r.ok){cancelChatForm();showAlert('Volunteer Registered','Application stored successfully')}}}
-
-// ── GLOBAL ALERT ──
-function showAlert(title,text){const b=document.getElementById('global-alert');document.getElementById('alert-title').innerText=title;document.getElementById('alert-msg').innerText=text;b.style.transform='translateX(0)';b.style.opacity='1';setTimeout(()=>{b.style.transform='translateX(110%)';b.style.opacity='0'},4000)}
-</script>
-<!-- Floating WhatsApp Button -->
+<!-- Floating WhatsApp -->
 <a href="https://chat.whatsapp.com/KJcZJpg61sS5uGSErp0eBh?s=cl&p=a&ilr=2" target="_blank" id="wa-float" title="Join WhatsApp Group"
   style="position:fixed;bottom:24px;right:24px;z-index:9999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:waPulse 2s infinite;text-decoration:none;">
   <svg width="30" height="30" fill="#fff" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.16 1.449 4.825 1.451 5.423.002 9.835-4.394 9.839-9.814.001-2.624-1.013-5.093-2.856-6.937C16.613 1.993 14.16 1.012 11.99 1.013c-5.424 0-9.83 4.396-9.835 9.82-.001 1.97.519 3.896 1.503 5.607L2.6 20.158l4.047-1.004zM18.17 14.9c-.3-.149-1.764-.868-2.036-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.647.074-.3-.149-1.265-.465-2.41-1.483-.89-.792-1.49-1.77-1.664-2.07-.173-.299-.018-.46.131-.609.135-.133.3-.347.449-.52.149-.173.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.568-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.764-.719 2.012-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
 </a>
+
 <style>
 @keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 #wa-float:hover{transform:scale(1.1);transition:transform .2s}
 </style>
+
+<script>
+// Stats counter
+function countUp(el, target, suffix){
+  let c=0, step=Math.ceil(target/60);
+  const t=setInterval(()=>{
+    c=Math.min(c+step, target);
+    el.textContent=c+(suffix||'');
+    if(c>=target) clearInterval(t);
+  },30);
+}
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      // Stats
+      if(e.target.querySelector('#s1')) {
+        countUp(document.getElementById('s1'),500,'+');
+        countUp(document.getElementById('s2'),30,'+');
+        countUp(document.getElementById('s3'),80,'+');
+        countUp(document.getElementById('s4'),200,'+');
+      }
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Lightbox
+function openLB(img){
+  document.getElementById('lb-img').src=img.src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLB(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLB(); });
+</script>
 </body>
 </html>
