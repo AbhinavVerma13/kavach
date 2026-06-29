@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kavach - Admin Live Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        kavachGold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA7C11',
+                        },
+                        kavachTeal: {
+                            DEFAULT: '#0F766E',
+                            light: '#14B8A6',
+                            dark: '#0F766E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .admin-bg {
+            background: radial-gradient(circle at top right, rgba(15, 118, 110, 0.08), transparent 50%),
+                        #090d14;
+        }
+        .ping-glow {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+    </style>
+</head>
+<body class="admin-bg text-slate-100 font-sans min-h-screen relative overflow-x-hidden">
+
+    <!-- Top Admin Header -->
+    <header class="bg-[#090d14] border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="/" class="p-2 border border-slate-800 hover:border-slate-600 rounded-lg text-slate-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                </a>
+                <div>
+                    <h1 class="text-lg font-extrabold text-white flex items-center gap-2">
+                        KAVACH ADMIN <span class="bg-red-500/10 text-rose-400 text-[10px] font-bold px-2 py-0.5 rounded border border-rose-500/20 uppercase tracking-widest flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span> Live</span>
+                    </h1>
+                    <span class="text-xs text-slate-500">Real-time Assistance & Donation Monitoring Control Center</span>
+                </div>
+            </div>
+
+            <!-- WebSocket connection state badge -->
+            <div class="flex items-center gap-2">
+                <span id="ws-status-dot" class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                <span id="ws-status-text" class="text-xs text-slate-400 font-medium">Connecting socket...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Live Notifications Banner Grid -->
+        <div id="live-notification-area" class="space-y-3">
+            <!-- Active WebSocket pings insert here -->
+        </div>
+
+        <!-- 1. Key Statistics Dashboard widgets -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Total Donations Recieved</span>
+                <div class="flex items-baseline gap-2">
+                    <span id="stat-donations" class="text-3xl font-extrabold text-white">₹0.00</span>
+                    <span class="text-xs text-emerald-400">INR Equivalents</span>
+                </div>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Pending Help Requests</span>
+                <div class="flex items-baseline gap-2">
+                    <span id="stat-requests" class="text-3xl font-extrabold text-rose-400">0</span>
+                    <span class="text-xs text-slate-500">Awaiting Dispatch</span>
+                </div>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Registered Volunteers</span>
+                <div class="flex items-baseline gap-2">
+                    <span id="stat-volunteers" class="text-3xl font-extrabold text-kavachGold">0</span>
+                    <span class="text-xs text-slate-500">On-ground Members</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Real-Time Help Requests Table -->
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div class="px-6 py-5 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-white">On-Ground Assistance Pings (Help Requests)</h2>
+                    <p class="text-xs text-slate-500">Live request tracking for food, medical support, and educational needs.</p>
+                </div>
+                <button onclick="fetchHelpRequests()" class="p-2 bg-slate-850 hover:bg-slate-800 text-slate-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.27 15H18"></path></svg>
+                    Refresh List
+                </button>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950/40 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">Requester</th>
+                            <th class="px-6 py-4">Contact Info</th>
+                            <th class="px-6 py-4">Assistance Type</th>
+                            <th class="px-6 py-4">Location</th>
+                            <th class="px-6 py-4">Live Status</th>
+                            <th class="px-6 py-4">Created At</th>
+                            <th class="px-6 py-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="help-requests-body" class="divide-y divide-slate-850 text-slate-300">
+                        <tr>
+                            <td colspan="8" class="px-6 py-10 text-center text-slate-500">Loading help request logs...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. Donations Log Table -->
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div class="px-6 py-5 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-white">Donation Logs</h2>
+                    <p class="text-xs text-slate-500">Secured donations, PAN confirmations, and tax details.</p>
+                </div>
+                <button onclick="fetchDonations()" class="p-2 bg-slate-850 hover:bg-slate-800 text-slate-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.27 15H18"></path></svg>
+                    Refresh List
+                </button>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950/40 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                            <th class="px-6 py-4">Trans ID</th>
+                            <th class="px-6 py-4">Donor Email</th>
+                            <th class="px-6 py-4">Phone</th>
+                            <th class="px-6 py-4">PAN Number</th>
+                            <th class="px-6 py-4">Amount</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donations-body" class="divide-y divide-slate-850 text-slate-300">
+                        <tr>
+                            <td colspan="7" class="px-6 py-10 text-center text-slate-500">Loading donation logs...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4. Volunteer Signups Log Table -->
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div class="px-6 py-5 border-b border-slate-800 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-white">Registered Volunteers</h2>
+                    <p class="text-xs text-slate-500">List of Lucknow youth who registered to support drives.</p>
+                </div>
+                <button onclick="fetchVolunteers()" class="p-2 bg-slate-850 hover:bg-slate-800 text-slate-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.27 15H18"></path></svg>
+                    Refresh List
+                </button>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950/40 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">Name</th>
+                            <th class="px-6 py-4">Email</th>
+                            <th class="px-6 py-4">Phone</th>
+                            <th class="px-6 py-4">Preferred Role</th>
+                            <th class="px-6 py-4">Message</th>
+                            <th class="px-6 py-4">Registered Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="volunteers-body" class="divide-y divide-slate-850 text-slate-300">
+                        <tr>
+                            <td colspan="7" class="px-6 py-10 text-center text-slate-500">Loading volunteer registrations...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Web Audio API synthesized ping sounds -->
+    <script>
+        // Synthesizes a clean premium warning notification chime
+        function playNotificationSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Beep 1
+                const osc1 = audioCtx.createOscillator();
+                const gain1 = audioCtx.createGain();
+                osc1.connect(gain1);
+                gain1.connect(audioCtx.destination);
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
+                gain1.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain1.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                osc1.start(audioCtx.currentTime);
+                osc1.stop(audioCtx.currentTime + 0.15);
+                
+                // Beep 2 (Slightly higher pitch & offset)
+                setTimeout(() => {
+                    const osc2 = audioCtx.createOscillator();
+                    const gain2 = audioCtx.createGain();
+                    osc2.connect(gain2);
+                    gain2.connect(audioCtx.destination);
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(1109.73, audioCtx.currentTime); // C#6 note
+                    gain2.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+                    osc2.start(audioCtx.currentTime);
+                    osc2.stop(audioCtx.currentTime + 0.2);
+                }, 120);
+            } catch (e) {
+                console.warn("Could not play audio notification (User interaction policy blocking AudioContext):", e);
+            }
+        }
+    </script>
+
+    <!-- Dashboard WebSocket & Data loading logic -->
+    <script>
+        // Setup Data Load
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchHelpRequests();
+            fetchDonations();
+            fetchVolunteers();
+            setupWebSocket();
+        });
+
+        // Live WebSocket setup
+        let socket = null;
+        function setupWebSocket() {
+            const statusDot = document.getElementById('ws-status-dot');
+            const statusText = document.getElementById('ws-status-text');
+
+            // Find matching host for ws link
+            const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${wsProtocol}//${window.location.host}/ws`;
+
+            statusDot.className = "w-2.5 h-2.5 rounded-full bg-yellow-500 animate-pulse";
+            statusText.innerText = "Connecting live gateway...";
+
+            socket = new WebSocket(wsUrl);
+
+            socket.onopen = () => {
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+                statusText.innerText = "Live WebSocket Connected";
+                console.log("WebSocket connected successfully.");
+            };
+
+            socket.onmessage = (event) => {
+                const message = JSON.parse(event.data);
+                if (message.event === "new_help_request") {
+                    handleNewLiveRequest(message.data);
+                }
+            };
+
+            socket.onclose = () => {
+                statusDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+                statusText.innerText = "Connection lost. Reconnecting...";
+                setTimeout(setupWebSocket, 3000); // Retry reconnect
+            };
+
+            socket.onerror = (err) => {
+                console.error("Socket error: ", err);
+            };
+        }
+
+        // Live request event handler
+        function handleNewLiveRequest(req) {
+            // Play alarm chime
+            playNotificationSound();
+
+            // Append live sliding banner alert
+            const notificationArea = document.getElementById('live-notification-area');
+            const banner = document.createElement('div');
+            banner.className = "bg-rose-950/60 border border-rose-500/30 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all duration-300 transform scale-95 opacity-0 ping-glow";
+            banner.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <span class="h-10 w-10 bg-rose-500/10 text-rose-400 rounded-xl flex items-center justify-center font-bold">🚨</span>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Live Help Request Received!</h4>
+                        <p class="text-xs text-rose-300">
+                            <strong>${req.requester_name}</strong> in <strong>${req.location}</strong> needs assistance with <strong>${req.assistance_type}</strong>.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <span class="text-[10px] text-slate-400 border border-slate-700 rounded-lg px-2.5 py-1">Contact: ${req.contact}</span>
+                    <button onclick="dismissBanner(this)" class="bg-rose-500 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-rose-400 transition-colors">Dismiss</button>
+                </div>
+            `;
+            notificationArea.appendChild(banner);
+            
+            // Trigger animation in
+            setTimeout(() => {
+                banner.classList.remove('scale-95', 'opacity-0');
+                banner.classList.add('scale-100', 'opacity-100');
+            }, 50);
+
+            // Re-fetch help requests lists
+            fetchHelpRequests();
+        }
+
+        function dismissBanner(btn) {
+            const banner = btn.parentElement.parentElement;
+            banner.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                banner.remove();
+            }, 300);
+        }
+
+        // FETCH ALL HELP REQUESTS
+        async function fetchHelpRequests() {
+            try {
+                const response = await fetch('/api/help_requests');
+                const data = await response.json();
+                const tbody = document.getElementById('help-requests-body');
+                tbody.innerHTML = '';
+
+                let pendingCount = 0;
+
+                if (data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="px-6 py-10 text-center text-slate-500">No help requests registered in database.</td></tr>`;
+                    document.getElementById('stat-requests').innerText = "0";
+                    return;
+                }
+
+                data.forEach(req => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-900/20";
+                    
+                    if (req.live_status === "Pending") pendingCount++;
+
+                    let badgeColor = "bg-yellow-500/10 text-yellow-400 border-yellow-500/20";
+                    if (req.live_status === "Approved") badgeColor = "bg-blue-500/10 text-blue-400 border-blue-500/20";
+                    if (req.live_status === "Resolved") badgeColor = "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
+
+                    // Format Date
+                    const formattedDate = new Date(req.created_at).toLocaleString();
+
+                    tr.innerHTML = `
+                        <td class="px-6 py-3 font-semibold text-slate-400">#${req.id}</td>
+                        <td class="px-6 py-3 font-bold text-white">${req.requester_name}</td>
+                        <td class="px-6 py-3">${req.contact}</td>
+                        <td class="px-6 py-3"><span class="bg-slate-800 text-slate-200 px-2 py-0.5 rounded border border-slate-700">${req.assistance_type}</span></td>
+                        <td class="px-6 py-3 text-slate-300 font-medium">${req.location}</td>
+                        <td class="px-6 py-3">
+                            <span class="border px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">
+                                ${req.live_status}
+                            </span>
+                        </td>
+                        <td class="px-6 py-3 text-slate-500 text-[11px]">${formattedDate}</td>
+                        <td class="px-6 py-3 text-right">
+                            <div class="inline-flex gap-1.5">
+                                <button onclick="changeRequestStatus(${req.id}, 'Approved')" class="bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 text-[10px] font-bold px-2 py-1 rounded border border-blue-500/20 transition-all">Approve</button>
+                                <button onclick="changeRequestStatus(${req.id}, 'Resolved')" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2 py-1 rounded border border-emerald-500/20 transition-all">Resolve</button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById('stat-requests').innerText = pendingCount;
+            } catch (err) {
+                console.error("Error fetching help requests:", err);
+            }
+        }
+
+        // UPDATE STATUS
+        async function changeRequestStatus(id, status) {
+            try {
+                const response = await fetch(`/api/help_requests/${id}/status`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                if (response.ok) {
+                    fetchHelpRequests();
+                    playNotificationSound();
+                } else {
+                    alert("Failed to update status");
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // FETCH ALL DONATIONS
+        async function fetchDonations() {
+            try {
+                const response = await fetch('/api/donations');
+                const data = await response.json();
+                const tbody = document.getElementById('donations-body');
+                tbody.innerHTML = '';
+
+                let totalINR = 0;
+
+                if (data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="px-6 py-10 text-center text-slate-500">No donations registered in database.</td></tr>`;
+                    document.getElementById('stat-donations').innerText = "₹0.00";
+                    return;
+                }
+
+                data.forEach(don => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-900/20";
+                    
+                    // Simple simulated currency converter mapping to sum stats in INR
+                    let inrEquivalent = don.amount;
+                    if (don.currency === 'USD') inrEquivalent = don.amount * 85;
+                    else if (don.currency === 'EUR') inrEquivalent = don.amount * 92;
+                    else if (don.currency === 'GBP') inrEquivalent = don.amount * 108;
+                    totalINR += inrEquivalent;
+
+                    const formattedDate = new Date(don.created_at).toLocaleString();
+
+                    tr.innerHTML = `
+                        <td class="px-6 py-3 font-semibold text-slate-400">#${don.id}</td>
+                        <td class="px-6 py-3 text-slate-200 font-bold">${don.donor_email}</td>
+                        <td class="px-6 py-3">${don.phone}</td>
+                        <td class="px-6 py-3 uppercase font-mono">${don.pan_card}</td>
+                        <td class="px-6 py-3 font-bold text-white">
+                            ${don.currency === 'INR' ? '₹' : don.currency === 'USD' ? '$' : don.currency === 'EUR' ? '€' : '£'}${don.amount.toLocaleString(undefined, {minimumFractionDigits: 2})}
+                        </td>
+                        <td class="px-6 py-3"><span class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full text-[10px] font-bold">${don.status}</span></td>
+                        <td class="px-6 py-3 text-slate-500 text-[11px]">${formattedDate}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById('stat-donations').innerText = `₹${totalINR.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+            } catch (err) {
+                console.error("Error fetching donations:", err);
+            }
+        }
+
+        // FETCH ALL VOLUNTEERS
+        async function fetchVolunteers() {
+            try {
+                const response = await fetch('/api/volunteers');
+                const data = await response.json();
+                const tbody = document.getElementById('volunteers-body');
+                tbody.innerHTML = '';
+
+                document.getElementById('stat-volunteers').innerText = data.length;
+
+                if (data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="px-6 py-10 text-center text-slate-500">No volunteer registrations registered.</td></tr>`;
+                    return;
+                }
+
+                data.forEach(vol => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-900/20";
+                    const formattedDate = new Date(vol.created_at).toLocaleString();
+
+                    tr.innerHTML = `
+                        <td class="px-6 py-3 font-semibold text-slate-400">#${vol.id}</td>
+                        <td class="px-6 py-3 text-slate-200 font-bold">${vol.name}</td>
+                        <td class="px-6 py-3">${vol.email}</td>
+                        <td class="px-6 py-3">${vol.phone}</td>
+                        <td class="px-6 py-3"><span class="bg-slate-800 text-slate-200 px-2 py-0.5 rounded border border-slate-700">${vol.role}</span></td>
+                        <td class="px-6 py-3 max-w-xs truncate text-slate-400">${vol.message || '-'}</td>
+                        <td class="px-6 py-3 text-slate-500 text-[11px]">${formattedDate}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error("Error fetching volunteers:", err);
+            }
+        }
+    </script>
+</body>
+</html>
